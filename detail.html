@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seoul O’Clock — Region</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-kopubworld@1.0/dotum.min.css">
+  <link rel="stylesheet" href="detail.css">
+</head>
+<body>
+<!-- ───────── 좌측 패널 (메인과 같은 구조, 흰 바탕) ───────── -->
+<aside id="dside">
+  <h1 class="logo" aria-label="Seoul O’Clock"><a href="index.html" title="전체 지도로"><canvas id="logo"></canvas></a></h1>
+
+  <!-- 이 권역의 행정동 모자이크 (하루 평균 밀도) -->
+  <div class="zmap"><canvas id="zmap"></canvas></div>
+
+  <ol id="zones"></ol>
+</aside>
+
+<!-- ───────── 권역 제목 + 낮 / 밤 표 ───────── -->
+<header class="dhead">
+  <div class="current"><b id="cur-num"></b><span id="cur-name"></span><small id="cur-gus"></small></div>
+  <div class="modes">
+    <span>밀집도 기준</span>
+    <button type="button" data-mode="region" class="on">권역 내 비교</button>
+    <button type="button" data-mode="city">9개 권역 비교</button>
+  </div>
+</header>
+<main id="chartWrap">
+  <svg id="chart"></svg>
+  <div id="tip" class="hidden"></div>
+  <div id="loading">생활인구 데이터를 불러오는 중…</div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="config.js"></script>
+<script src="zones.js"></script>
+<script src="data.js"></script>
+<script src="mosaic.js"></script>
+<script src="logo.js"></script>
+<script src="photos.js"></script>
+<script src="detail.js"></script>
+</body>
+</html>

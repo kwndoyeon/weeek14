@@ -1,0 +1,81 @@
+:root {
+  --ink: #0a0a0a;
+  --gray: #9a9a9a;
+  --red: #FD3D2E;   /* 메인 지도 빨강과 같게 */
+  font-family: Inter, Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; color: var(--ink); background: #f7f7f7;   /* 표 영역 배경: 낮 표 가장 연한 회색(#eee)보다 연하게 */ }
+body { padding: 36px clamp(40px, 6vw, 110px) 0 calc(var(--side) + clamp(40px, 6vw, 110px)); min-width: 1000px; }   /* 회색 배경 영역(패널 오른쪽~화면 끝)의 가운데 */
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; }
+.hidden { display: none !important; }
+
+/* ───────── 좌측 패널 (흰 바탕, 화면에 고정) ───────── */
+:root { --side: 336px; }
+#dside { position: fixed; left: 0; top: 0; bottom: 0; width: var(--side); padding: 36px 32px 44px; background: #fff;
+         display: flex; flex-direction: column; z-index: 5; }
+.logo { margin: 0; width: 100%; height: auto; aspect-ratio: 400 / 296; flex: none; }   /* 로고 비율 고정 (가로:세로 ≈ 1.35) */
+.logo a, .logo canvas { display: block; width: 100%; height: 100%; }
+.zmap { position: relative; flex: 1; min-height: 120px; margin: 28px 0 24px; }   /* 폭 = SEOUL 왼쪽 ~ CLOCK 의 K 끝 */
+.zmap canvas { position: absolute; left: 0; top: 0; width: 100%; }   /* 높이는 권역 모양 비율대로 detail.js 가 정함 */
+.zcap { position: absolute; left: 0; top: 0; font-size: 10px; color: #999; }
+
+/* 오른쪽 위: 권역 제목 (로고 오른쪽, 표 위) */
+.dhead { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin: 18px 0 72px; }
+.current { display: flex; align-items: baseline; gap: 14px; white-space: nowrap; }
+.current b { display: inline-block; min-width: 40px; height: 40px; line-height: 40px; text-align: center; background: var(--ink); color: #fff; font-size: 22px; font-weight: 600; align-self: center; }
+.current span { font-size: 40px; font-weight: 600; letter-spacing: -0.03em; line-height: 1; }
+.current small { font-size: 15px; color: #777; }
+.modes { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 11px; color: #888; }
+.modes span { margin-right: 4px; }
+.modes button { padding: 3px 8px; border: 1px solid #d0d0d0; background: #fff; color: #777; font-size: 11px; }
+.modes button.on { border-color: var(--ink); color: var(--ink); }
+
+/* 권역 목록 — 메인과 같은 시간표 모양, 검정 */
+#zones { margin: 0; padding: 0; list-style: none; font-size: 13px; color: var(--ink); border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); flex: none; }
+#zones li a { display: grid; grid-template-columns: 30px 92px 1fr; align-items: center; height: 26px; white-space: nowrap; border-top: 1px solid rgba(0,0,0,.55); }
+#zones li:first-child a { border-top: 0; }
+#zones li a > * { height: 100%; display: flex; align-items: center; }
+#zones li b { justify-content: center; font-weight: 600; border-right: 1px solid rgba(0,0,0,.55); }
+#zones li span { padding: 0 10px; font-weight: 500; border-right: 1px solid rgba(0,0,0,.55); }
+#zones li i { padding: 0 10px; font-style: normal; font-size: 12px; color: #444; overflow: hidden; }
+#zones li a:hover { background: #f1f1f1; }
+#zones li.on a { background: var(--ink); color: #fff; }
+#zones li.on i { color: #ddd; }
+#zones li.on b, #zones li.on span { border-color: rgba(255,255,255,.35); }
+
+/* ───────── 차트 ───────── */
+#chartWrap { position: relative; min-height: 400px; }
+#chart { margin-bottom: 0; }
+#chart { display: block; width: 100%; overflow: visible; }
+#chart text { font-family: inherit; }
+.ax text { font-size: 12px; font-variant-numeric: tabular-nums; }
+.band-label { font-size: 12px; }
+.tlabel { font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.tlabel-sub { font-size: 10px; fill: #999; font-variant-numeric: tabular-nums; }
+.side-title { font-size: 10px; letter-spacing: .08em; }
+.pline { fill: none; stroke: var(--red); stroke-width: 1.1; }
+.pt { fill: var(--red); cursor: pointer; }
+.pt:hover { stroke: #fff; stroke-width: 2; }
+.photo-night { filter: brightness(.72); }
+
+#tip { position: absolute; pointer-events: none; padding: 6px 9px; background: #fff; border: 1px solid var(--ink); font-size: 12px; line-height: 1.45; white-space: nowrap; transform: translate(-50%, calc(-100% - 12px)); z-index: 3; }
+#tip b { font-weight: 600; }
+#loading { position: absolute; inset: 0; display: grid; place-items: center; font-size: 14px; color: #888; background: #f7f7f7; }
+
+/* 시간대 사진 출처 */
+#credits { margin: 28px 0 40px; font-size: 11px; line-height: 1.7; color: #777; }
+#credits b { color: #111; margin-right: 6px; }
+#credits a { color: #777; text-decoration: none; border-bottom: 1px solid #ddd; }
+#credits a:hover { color: #111; border-color: #111; }
+.hour-photos image { cursor: default; }
+
+/* 사진 호버: 낮은 흰색, 밤은 검은색으로 사라지고 장소 이름 */
+.hp-cover { opacity: 0; transition: opacity .18s; pointer-events: none; }
+.hp-day .hp-cover { fill: #fff; }
+.hp-night .hp-cover { fill: #000; }
+.hp-label { opacity: 0; transition: opacity .18s; pointer-events: none; font-weight: 600; letter-spacing: -.01em; }
+.hp-day .hp-label { fill: #111; }
+.hp-night .hp-label { fill: #fff; }
+.hp:hover .hp-cover, .hp:hover .hp-label { opacity: 1; }
